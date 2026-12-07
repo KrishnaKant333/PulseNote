@@ -28,8 +28,8 @@
 }
 
 .btn-primary:hover {
-  background-color: #d97706;
-  border-color: #d97706;
+  background-color: color-mix(in srgb, var(--color-accent) 88%, var(--color-bg));
+  border-color: color-mix(in srgb, var(--color-accent) 88%, var(--color-bg));
 }
 
 .btn-secondary {
@@ -40,25 +40,6 @@
 
 .btn-secondary:hover {
   border-color: var(--color-accent-border);
-  color: var(--color-accent);
-}
-
-.mono-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0.25rem 0.625rem;
-  border-radius: var(--radius-sm);
-  border: var(--border-hairline);
-  background-color: var(--color-surface);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-}
-
-.mono-badge--accent {
-  border-color: var(--color-accent-border);
-  background-color: var(--color-accent-tint);
   color: var(--color-accent);
 }
 
@@ -748,61 +729,6 @@
   overflow-x: auto;
 }
 
-/* Grids (Pricing) */
-.grid-3 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
-}
-
-@media (min-width: 768px) {
-  .grid-3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
-}
-
-@media (min-width: 768px) {
-  .grid-2 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.surface-card {
-  background-color: var(--color-surface);
-  border: var(--border-hairline);
-  border-radius: var(--radius-md);
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.surface-card--accent {
-  border-color: var(--color-accent-border);
-}
-
-.card-index {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-accent);
-}
-
-.card-title {
-  font-size: var(--text-xl);
-  font-weight: 600;
-}
-
-.card-body {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
 /* Pricing */
 .pricing-grid {
   display: grid;
@@ -972,12 +898,6 @@
 
 .pricing-platform-item {
   white-space: nowrap;
-}
-
-.pricing-period {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-text-subtle);
 }
 
 /* Changelog */

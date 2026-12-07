@@ -96,6 +96,7 @@ ol {
 .section {
   padding-block: var(--section-py);
   border-top: var(--border-hairline);
+  scroll-margin-top: var(--nav-height);
 }
 
 .section-header {
