@@ -55,8 +55,8 @@
   --section-py: clamp(3.5rem, 7vw, 5.5rem);
 
   /* Layout & Containers */
-  --container-max: 1140px;
-  --container-px: clamp(1rem, 4vw, 2rem);
+  --container-max: 1320px;
+  --container-px: clamp(1.25rem, 3.75vw, 3.25rem);
   --nav-height: 4rem;
 
   /* Borders & Crisp Radii (Restrained, developer-native) */

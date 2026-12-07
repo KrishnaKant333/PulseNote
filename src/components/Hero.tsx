@@ -1,32 +1,36 @@
 export function Hero() {
   return (
-    <section id="top" className="hero">
-      <div className="container hero-inner">
-        <div className="hero-meta">
-          <span className="mono-badge mono-badge--accent">v2.4 · Local-First</span>
-          <span className="mono-badge">macOS 14+ &amp; Windows 11</span>
-        </div>
+    <section id="top" className="hero" aria-labelledby="hero-heading">
+      <div className="container">
+        <div className="hero-centered">
+          <span className="hero-eyebrow">Local-First Voice-to-Markdown</span>
 
-        <h1 className="hero-title">
-          Speak engineering notes. Ship clean Markdown.
-        </h1>
+          <h1 id="hero-heading" className="hero-title">
+            Speak naturally.<br />Document intelligently.
+          </h1>
 
-        <p className="hero-subtitle">
-          PulseNote turns raw voice thoughts into structured Markdown on your
-          machine—ready for Git repositories and Obsidian vaults with zero cloud
-          lock-in.
-        </p>
+          <p className="hero-subtitle">
+            Capture spoken technical thoughts and turn them into structured
+            Markdown — built for software engineers and product managers.
+          </p>
 
-        <div className="hero-actions">
-          <a href="#demo" className="btn btn-primary">
-            Live Preview
-          </a>
-          <a href="#pricing" className="btn btn-secondary">
-            Compare Indie &amp; Pro
-          </a>
-          <span className="hero-shortcut-hint">
-            <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> to capture
-          </span>
+          <div className="hero-actions">
+            <a href="#demo" className="btn btn-primary">
+              Try Live Demo
+            </a>
+            <a href="#pricing" className="btn btn-secondary">
+              Compare Plans
+            </a>
+          </div>
+
+          <div className="hero-platforms" aria-label="Platform availability">
+            <span className="hero-platform-badge">
+              macOS · Desktop (Coming Soon)
+            </span>
+            <span className="hero-platform-badge">
+              Windows · Desktop (Coming Soon)
+            </span>
+          </div>
         </div>
       </div>
     </section>
