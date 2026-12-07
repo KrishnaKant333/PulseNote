@@ -39,7 +39,7 @@ export function Workflow() {
             <li key={item.step} className="workflow-card">
               <div className="workflow-step-head">
                 <span className="workflow-step-num">{item.step}</span>
-                {index < WORKFLOW_STEPS.length - 1 && (
+                {index <= WORKFLOW_STEPS.length - 1 && (
                   <span className="workflow-connector" aria-hidden="true" />
                 )}
               </div>

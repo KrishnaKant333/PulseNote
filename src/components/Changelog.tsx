@@ -37,11 +37,13 @@ export function Changelog() {
         <div className="changelog-list">
           {CHANGELOG_ENTRIES.map((entry) => (
             <article key={entry.version} className="changelog-item">
-              <div>
+              <div className="changelog-meta">
                 <div className="changelog-version">{entry.version}</div>
-                <div className="pricing-period">{entry.date}</div>
+                <time className="changelog-date" dateTime={entry.date}>
+                  {entry.date}
+                </time>
               </div>
-              <p className="card-body">{entry.summary}</p>
+              <p className="changelog-summary">{entry.summary}</p>
             </article>
           ))}
         </div>

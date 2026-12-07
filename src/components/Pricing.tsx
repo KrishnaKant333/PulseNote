@@ -1,32 +1,16 @@
-const PRICING_TIERS = [
-  {
-    name: 'Indie Free',
-    price: '$0',
-    period: 'forever · local binary',
-    highlighted: false,
-    description:
-      'Everything solo developers need for local voice-to-Markdown capture.',
-    features: [
-      'Unlimited local Whisper transcription',
-      '3 built-in templates (Standup, Bug, ADR)',
-      'Direct .md export & clipboard copy',
-      'macOS & Windows desktop builds',
-    ],
-  },
-  {
-    name: 'Pro',
-    price: '$12',
-    period: 'per month · or $96/year',
-    highlighted: true,
-    description:
-      'For engineers and PMs automating multi-repo docs and vault workflows.',
-    features: [
-      'Everything in Indie Free',
-      'Unlimited custom YAML + Markdown templates',
-      'Automatic Git branch & commit hooks',
-      'Multi-vault Obsidian routing rules',
-    ],
-  },
+import { Check, Plus } from 'lucide-react';
+
+const FREE_FEATURES = [
+  'Local Whisper transcription',
+  'Three built-in engineering templates',
+  'Markdown export and clipboard copy',
+  'Git and Obsidian compatibility',
+];
+
+const PRO_ADDITIONS = [
+  'Unlimited custom YAML and Markdown templates',
+  'Automatic Git branch and commit hooks',
+  'Multi-vault Obsidian routing',
 ];
 
 export function Pricing() {
@@ -44,30 +28,103 @@ export function Pricing() {
           </p>
         </div>
 
-        <div className="grid-2">
-          {PRICING_TIERS.map((tier) => (
-            <article
-              key={tier.name}
-              className={`surface-card${
-                tier.highlighted ? ' surface-card--accent' : ''
-              }`}
-            >
-              <span className="card-index">
-                {tier.highlighted ? 'RECOMMENDED' : 'SOLO'}
-              </span>
-              <h3 className="card-title">{tier.name}</h3>
-              <div>
-                <div className="pricing-price">{tier.price}</div>
-                <div className="pricing-period">{tier.period}</div>
+        <div className="pricing-grid">
+          {/* Indie Free — understated, near-black surface */}
+          <article className="pricing-card pricing-card--free">
+            <div className="pricing-head">
+              <h3 className="pricing-name">Indie Free</h3>
+              <div className="pricing-price-row">
+                <span className="pricing-amount">$0</span>
+                <span className="pricing-billing">Forever</span>
               </div>
-              <p className="card-body">{tier.description}</p>
-              <ul className="pricing-list">
-                {tier.features.map((feat) => (
-                  <li key={feat}>• {feat}</li>
+              <p className="pricing-desc">
+                For individual developers capturing local engineering notes.
+              </p>
+            </div>
+
+            <ul className="pricing-features" aria-label="Indie Free features">
+              {FREE_FEATURES.map((item) => (
+                <li key={item} className="pricing-feature-item">
+                  <Check
+                    size={15}
+                    strokeWidth={2}
+                    className="pricing-icon"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pricing-foot">
+              <a href="#demo" className="btn btn-secondary pricing-cta">
+                Explore Live Demo
+              </a>
+            </div>
+          </article>
+
+          {/* Pro — slate surface with restrained amber border */}
+          <article className="pricing-card pricing-card--pro">
+            <div className="pricing-head">
+              <h3 className="pricing-name">Pro</h3>
+              <div className="pricing-price-row">
+                <span className="pricing-amount">$12</span>
+                <span className="pricing-unit">/month</span>
+                <span className="pricing-alt">or $96/year</span>
+              </div>
+              <p className="pricing-desc">
+                For engineers automating documentation across repositories.
+              </p>
+            </div>
+
+            <div className="pricing-pro-list">
+              <div className="pricing-base-note">
+                <Check
+                  size={15}
+                  strokeWidth={2}
+                  className="pricing-icon"
+                  aria-hidden="true"
+                />
+                <span>Everything in Indie Free</span>
+              </div>
+
+              <ul
+                className="pricing-features"
+                aria-label="Additional Pro features"
+              >
+                {PRO_ADDITIONS.map((item) => (
+                  <li
+                    key={item}
+                    className="pricing-feature-item pricing-feature-item--pro"
+                  >
+                    <Plus
+                      size={15}
+                      strokeWidth={2}
+                      className="pricing-icon pricing-icon--accent"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
                 ))}
               </ul>
-            </article>
-          ))}
+            </div>
+
+            <div className="pricing-foot">
+              <span className="pricing-status">Coming with Pro Release</span>
+            </div>
+          </article>
+        </div>
+
+        <div
+          className="pricing-platforms"
+          aria-label="Desktop platform availability"
+        >
+          <span className="pricing-platform-item">
+            macOS Desktop — Coming Soon
+          </span>
+          <span className="pricing-platform-item">
+            Windows Desktop — Coming Soon
+          </span>
         </div>
       </div>
     </section>
