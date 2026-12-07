@@ -2,20 +2,17 @@ const WORKFLOW_STEPS = [
   {
     step: '01',
     title: 'Capture',
-    description:
-      'Trigger the global hotkey from your editor or terminal. Audio is transcribed locally via quantized Whisper models.',
+    description: 'Record technical thoughts without interrupting your workflow.',
   },
   {
     step: '02',
     title: 'Structure',
-    description:
-      'Apply deterministic templates—Standup, Bug Report, or ADR—to convert freeform speech into headings, lists, and frontmatter.',
+    description: 'Turn spoken updates into clean, structured Markdown.',
   },
   {
     step: '03',
-    title: 'Sync to Git / Obsidian',
-    description:
-      'Write plain .md files directly into your local Obsidian vault or commit them to a docs branch automatically.',
+    title: 'Sync',
+    description: 'Export notes to your local workspace, Git or Obsidian.',
   },
 ];
 
@@ -37,15 +34,20 @@ export function Workflow() {
           </p>
         </div>
 
-        <div className="grid-3">
-          {WORKFLOW_STEPS.map((item) => (
-            <article key={item.step} className="surface-card">
-              <span className="card-index">{item.step}</span>
-              <h3 className="card-title">{item.title}</h3>
-              <p className="card-body">{item.description}</p>
-            </article>
+        <ol className="workflow-grid">
+          {WORKFLOW_STEPS.map((item, index) => (
+            <li key={item.step} className="workflow-card">
+              <div className="workflow-step-head">
+                <span className="workflow-step-num">{item.step}</span>
+                {index < WORKFLOW_STEPS.length - 1 && (
+                  <span className="workflow-connector" aria-hidden="true" />
+                )}
+              </div>
+              <h3 className="workflow-title">{item.title}</h3>
+              <p className="workflow-body">{item.description}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

@@ -514,7 +514,241 @@
   }
 }
 
-/* Grids (Workflow, Features, Pricing) */
+/* Workflow (Connected 3-step sequence) */
+.workflow-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 56.25rem) {
+  .workflow-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+.workflow-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  border: var(--border-hairline);
+  border-left: 2px solid var(--color-accent-border);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 56.25rem) {
+  .workflow-card {
+    border-left: var(--border-hairline);
+  }
+}
+
+.workflow-step-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-1);
+}
+
+.workflow-step-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.workflow-connector {
+  display: none;
+}
+
+@media (min-width: 56.25rem) {
+  .workflow-connector {
+    display: block;
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-border-strong);
+  }
+}
+
+.workflow-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.workflow-body {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+}
+
+/* Features (Alternating editorial rows) */
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.25rem, 4.5vw, 4rem);
+}
+
+.features-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+@media (min-width: 56.25rem) {
+  .features-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .features-row--reversed .features-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .features-row--reversed .features-detail {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.features-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 34rem;
+}
+
+.features-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  letter-spacing: 0.04em;
+}
+
+.features-title {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+}
+
+.features-body {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+}
+
+.features-detail {
+  min-width: 0;
+}
+
+/* Detail Variant 1: Key-value spec list */
+.features-spec-list {
+  margin: 0;
+  padding: var(--space-1) var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.features-spec-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.features-spec-item:last-child {
+  border-bottom: 0;
+}
+
+.features-spec-item dt {
+  color: var(--color-text-subtle);
+}
+
+.features-spec-item dd {
+  margin: 0;
+  color: var(--color-text);
+}
+
+/* Detail Variant 2: Left-accent Markdown excerpt */
+.features-excerpt {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border: var(--border-hairline);
+  border-left: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+/* Detail Variant 3: Capability & tier list */
+.features-cap-list {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-1) var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.features-cap-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-hairline);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.features-cap-list li:last-child {
+  border-bottom: 0;
+}
+
+.features-cap-tier {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.features-cap-tier--pro {
+  color: var(--color-accent);
+}
+
+/* Detail Variant 4: Monospace directory tree */
+.features-tree {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.75;
+  color: var(--color-text);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* Grids (Pricing) */
 .grid-3 {
   display: grid;
   grid-template-columns: 1fr;
