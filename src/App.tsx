@@ -1,3 +1,4 @@
+import { BackToTop } from './components/BackToTop';
 import { Changelog } from './components/Changelog';
 import { Features } from './components/Features';
 import { Footer } from './components/Footer';
@@ -20,6 +21,7 @@ export function App() {
         <Changelog />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

@@ -1,15 +1,16 @@
+import { BrandMark } from './BrandMark';
+
 export function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <div>
-          <span className="brand-link">
-            <span className="brand-mark" aria-hidden="true">
-              PN
-            </span>
-            <span>PulseNote</span>
-          </span>
-        </div>
+        <a
+          href="#top"
+          className="brand-link"
+          aria-label="PulseNote back to top"
+        >
+          <BrandMark size="sm" />
+        </a>
 
         <nav className="footer-links" aria-label="Footer navigation">
           <a href="#demo">Live Demo</a>
