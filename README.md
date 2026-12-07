@@ -1,75 +1,76 @@
-# React + TypeScript + Vite
+# PulseNote
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**PulseNote** is a distraction-free, local-first voice-to-Markdown productivity app built for software engineers and product managers. This repository contains the single-page SaaS landing page and interactive product demo for **Vyonex Winter Cohort 2026 — Task WC26-05**.
 
-Currently, two official plugins are available:
+> **Scope Note:** This web application is a frontend landing page with an interactive simulated transcript-to-Markdown preview. It does not perform live microphone recording, local Whisper inference, or direct Git/Obsidian filesystem synchronization in the browser.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Tech Stack
+- **Framework:** React 19
+- **Language:** TypeScript (strict mode)
+- **Build Tool:** Vite 8
+- **Styling:** Custom CSS (`tokens.css`, `global.css`, `components.css`)
+- **Typography:** Google Fonts (`Syne`, `Work Sans`, `JetBrains Mono`)
+- **Linting:** ESLint 10 + `typescript-eslint`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Functionality Overview
+- **Matte Dark-Mode Hero:** Value proposition, platform availability (`macOS 14+ & Windows 11`), keyboard capture hint, and live preview anchor.
+- **Interactive Product Demo:** Switch between **Standup Update**, **Bug Report**, and **Architecture Decision** presets to inspect simulated voice transcripts and formatted Markdown output, with a working **Copy Markdown** button (`Copied!` confirmation).
+- **3-Step Workflow:** `Capture` → `Structure` → `Sync to Git / Obsidian`.
+- **Developer Capabilities:** Local-first positioning, plain `.md` output, schema-driven templates, keyboard-first UX, and Obsidian routing overview.
+- **2-Tier Pricing:** `Indie Free` (`$0`) vs. `Pro` (`$12/month`).
+- **Recent Changelog:** Versioned release notes (`v2.4.1`, `v2.4.0`, `v2.3.2`).
+- **Responsive Navigation:** Sticky header with mobile navigation drawer.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Project Structure
+```text
+pulsenote/
+├── context/            # PROJECT_CONTEXT.md, TECHNICAL_CONTEXT.md
+├── specs/              # PRODUCT_SPEC.md, DESIGN_SYSTEM.md, IMPLEMENTATION_PLAN.md
+├── src/
+│   ├── components/     # Navbar, Hero, ProductDemo, Workflow, Features, Pricing, Changelog, Footer
+│   ├── data/           # demoPresets.ts (Standup, Bug Report, ADR)
+│   ├── hooks/          # useClipboard.ts
+│   ├── styles/         # tokens.css, global.css, components.css
+│   ├── App.tsx
+│   └── main.tsx
+├── index.html
+├── AGENTS.md
+└── README.md
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Local Development
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prerequisites
+- Node.js 20+ and npm
 
+### Installation & Commands
+```bash
+npm install
+npm run dev      # Start Vite development server
+npm run build    # Type-check (tsc -b) and build production bundle to dist/
+npm run lint     # Run ESLint across the repository
+npm run preview  # Preview production build locally
 ```
+
+---
+
+## Deployment
+Run `npm run build` to generate the static `dist/` bundle, then deploy `dist/` to **Vercel**, **Netlify**, or **GitHub Pages** (no backend or environment variables required).
+
+---
+
+## AI-Assisted Development Disclosure
+*(To be finalized prior to submission with verified tool names and manual refinements)*
+- **AI Tools Used:** `[TBD — e.g., Antigravity / Cursor / Claude / etc.]`
+- **Manual Refinements & Debugging:**
+  - `[TBD — e.g., Refined responsive breakpoints at 375px, 768px, and 1440px]`
+  - `[TBD — e.g., Audited strict color tokens and removed off-palette hover values]`
+  - `[TBD — e.g., Added clipboard error handling and keyboard tablist navigation]`
