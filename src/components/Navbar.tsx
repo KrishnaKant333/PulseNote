@@ -14,59 +14,73 @@ const NAV_SECTION_IDS = NAV_ITEMS.map((item) => item.href.slice(1));
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>('');
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const sections = NAV_SECTION_IDS.map((id) =>
-      document.getElementById(id)
-    ).filter((el): el is HTMLElement => el !== null);
+    let frameId: number | null = null;
 
-    if (sections.length === 0) {
-      return;
-    }
+    const computeActiveHref = () => {
+      frameId = null;
 
-    const visibleEntries = new Map<string, IntersectionObserverEntry>();
+      const sections = NAV_SECTION_IDS.map((id) =>
+        document.getElementById(id)
+      ).filter((el): el is HTMLElement => el !== null);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            visibleEntries.set(entry.target.id, entry);
-          } else {
-            visibleEntries.delete(entry.target.id);
-          }
-        }
-
-        if (visibleEntries.size === 0) {
-          setActiveHref('');
-          return;
-        }
-
-        // Pick the intersecting section closest to the sticky navbar bottom (~64px)
-        let bestId = '';
-        let bestDistance = Number.POSITIVE_INFINITY;
-
-        for (const [id, entry] of visibleEntries) {
-          const distance = Math.abs(entry.boundingClientRect.top - 64);
-          if (distance < bestDistance) {
-            bestDistance = distance;
-            bestId = id;
-          }
-        }
-
-        setActiveHref(bestId ? `#${bestId}` : '');
-      },
-      {
-        rootMargin: '-64px 0px -35% 0px',
-        threshold: [0, 0.25, 0.5],
+      if (sections.length === 0) {
+        return;
       }
-    );
 
-    for (const section of sections) {
-      observer.observe(section);
-    }
+      const navHeight = headerRef.current?.getBoundingClientRect().height ?? 64;
+      const spyLine = navHeight + 32;
 
-    return () => observer.disconnect();
+      // At the top of the page (Hero), no linked section is active
+      if (sections[0].getBoundingClientRect().top > spyLine) {
+        setActiveHref((prev) => (prev === '' ? prev : ''));
+        return;
+      }
+
+      // At the bottom of the page, ensure the final section is active
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        const lastHref = `#${sections[sections.length - 1].id}`;
+        setActiveHref((prev) => (prev === lastHref ? prev : lastHref));
+        return;
+      }
+
+      // Pick the last section in document order whose top has crossed the spy line
+      let currentId = '';
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= spyLine) {
+          currentId = section.id;
+        }
+      }
+
+      const nextHref = currentId ? `#${currentId}` : '';
+      setActiveHref((prev) => (prev === nextHref ? prev : nextHref));
+    };
+
+    const scheduleUpdate = () => {
+      if (frameId === null) {
+        frameId = window.requestAnimationFrame(computeActiveHref);
+      }
+    };
+
+    // Run once on mount for browser scroll restoration and direct hash links
+    computeActiveHref();
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    return () => {
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
   }, []);
 
   useEffect(() => {
@@ -91,7 +105,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="navbar">
+    <header ref={headerRef} className="navbar">
       <div className="container navbar-inner">
         <a
           href="#top"
