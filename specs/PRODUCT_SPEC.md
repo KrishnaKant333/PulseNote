@@ -8,12 +8,12 @@
 
 | # | Section | Brief Requirement | Current Repo Status |
 |---|---|---|---|
-| 1 | **Hero** | Crisp dark-mode hero with value proposition, macOS/Windows download badge, and live preview anchor | Shell in `Hero.tsx` (currently uses a combined `macOS 14+ & Windows 11` badge; dedicated download badges planned for Phase 2) |
-| 2 | **Interactive Product Demo** | Voice transcript → structured Markdown conversion box | Implemented in `ProductDemo.tsx` |
-| 3 | **3-Step Workflow** | `Capture` → `Structure` → `Sync to Git/Obsidian` | Shell in `Workflow.tsx` (layout differentiation planned for Phase 4) |
-| 4 | **Developer Features** | Key developer-focused capabilities | Shell in `Features.tsx` (layout differentiation planned for Phase 4) |
-| 5 | **Pricing** | Transparent 2-tier pricing (`Indie Free` vs. `Pro`) | Implemented in `Pricing.tsx` |
-| 6 | **Changelog** | Recent changelog snippet | Implemented in `Changelog.tsx` |
+| 1 | **Hero** | Crisp dark-mode hero with value proposition, macOS/Windows availability, and live preview anchor | Implemented in `Hero.tsx`; separate availability labels identify macOS and Windows desktop builds as coming soon |
+| 2 | **Interactive Product Demo** | Voice transcript → structured Markdown conversion box | Implemented as a simulated preset switcher in `ProductDemo.tsx`; no live audio or transcription |
+| 3 | **3-Step Workflow** | `Capture` → `Structure` → `Sync to Git/Obsidian` | Implemented in `Workflow.tsx` as a presentation pipeline; export and synchronization are upcoming desktop functionality |
+| 4 | **Developer Features** | Key developer-focused capabilities | Implemented in alternating editorial rows in `Features.tsx` |
+| 5 | **Pricing** | Transparent 2-tier pricing (`Indie Free` vs. `Pro`) | Implemented in `Pricing.tsx`; no checkout or payment backend |
+| 6 | **Changelog** | Recent changelog snippet | Illustrative content implemented in `Changelog.tsx`; entries are not verified release history |
 | 7 | **Footer** | Site footer | Implemented in `Footer.tsx` |
 
 ---
@@ -29,13 +29,13 @@
 - **Clipboard Copy:**
   - `Copy Markdown` invokes `navigator.clipboard.writeText(activePreset.markdown)` with a hidden `textarea` + `document.execCommand('copy')` fallback.
   - On success, button label changes to `Copied!` for `2000ms` (repeated clicks reset the timer cleanly).
-  - **Edge Case / Planned Fix (Phase 3):** Add `try/catch` around `navigator.clipboard.writeText` and surface a non-crashing fallback/error state if clipboard permissions are denied.
+  - On clipboard failure, the button shows `Copy Failed` and a polite status message explains manual-copy fallback.
 - **Empty-State Guard:** Falls back to `DEMO_PRESETS[0]` if an ID lookup ever misses.
-- **Keyboard Operation:** Tabs are native `<button role="tab">` elements (`Tab` + `Enter`/`Space`). *Planned (Phase 3):* `ArrowLeft`/`ArrowRight` and `Home`/`End` tablist navigation.
+- **Keyboard Operation:** Tabs are native `<button role="tab">` elements. Arrow Left/Right and Home/End navigation is implemented.
 
 ### B. Navigation & Mobile Menu (`Navbar.tsx`)
 - **Desktop (`>= 768px`):** Sticky header with smooth-scroll anchor links (`#demo`, `#workflow`, `#features`, `#pricing`, `#changelog`) and primary CTAs (`#demo`, `#pricing`).
-- **Mobile (`< 768px`):** `MENU` / `CLOSE` toggle (`aria-expanded`, `aria-controls="mobile-nav"`) opens `.nav-mobile-drawer`; selecting any link closes the drawer. *Planned (Phase 6):* Close drawer on `Escape`.
+-**Mobile (`< 768px`):** `MENU` / `CLOSE` toggle (`aria-expanded`, `aria-controls="mobile-nav"`) opens `.nav-mobile-drawer`; selecting any link closes the drawer, and `Escape` closes it and restores toggle focus.
 
 ### C. Hero & Pricing Controls (`Hero.tsx`, `Pricing.tsx`)
 - **Hero CTAs:** `Live Preview` (`#demo`) and `Compare Indie & Pro` (`#pricing`). Platform badge and hotkey cue (`⌘ + Shift + Space`) are informational.
@@ -65,5 +65,5 @@
 ---
 
 ## 4. Mandatory vs. Optional Enhancements
-- **Mandatory:** All 7 sections, 3 preset modes with dynamic transcript/Markdown switching, working `Copy Markdown` → `Copied!` state, working mobile nav, strict tokens, responsive verification, and submission deliverables.
-- **Optional (Not Required by Brief):** Raw-vs-rendered Markdown preview toggle (`TBD`), interactive monthly/annual billing toggle, arrow-key tablist navigation (Phase 3), and cleanup of unused Vite starter files (Phase 6).
+- **Mandatory:** All 7 sections, 3 preset modes with dynamic transcript/Markdown switching, working `Copy Markdown` → `Copied!` state, working mobile nav, strict tokens, and submission deliverables.
+- **Optional (Not Required by Brief):** Raw-vs-rendered Markdown preview toggle, interactive monthly/annual billing toggle, and cleanup of unused Vite starter files (Phase 6).

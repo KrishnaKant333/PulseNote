@@ -1,41 +1,57 @@
 # PulseNote
+**Speak naturally. Document intelligently.**
 
-**PulseNote** is a distraction-free, local-first voice-to-Markdown productivity app built for software engineers and product managers. This repository contains the single-page SaaS landing page and interactive product demo for **Vyonex Winter Cohort 2026 — Task WC26-05**.
+A local-first voice-to-Markdown productivity workspace designed for software engineers and product managers.
 
-> **Scope Note:** This web application is a frontend landing page with an interactive simulated transcript-to-Markdown preview. It does not perform live microphone recording, local Whisper inference, or direct Git/Obsidian filesystem synchronization in the browser.
+## What makes it different
 
----
+- **Local-first philosophy:** Keeps the product concept grounded in user-controlled Markdown and plain-text workflows.
+- **Structured developer output:** Converts predefined spoken-style transcripts into readable, predictable Markdown.
+- **Developer-native presentation:** Uses a matte dark interface, technical typography, and real documentation artifacts.
+- **No backend dependency:** The website demo runs entirely from bundled preset data in the browser.
 
-## Tech Stack
-- **Framework:** React 19
-- **Language:** TypeScript (strict mode)
-- **Build Tool:** Vite 8
-- **Styling:** Custom CSS (`tokens.css`, `global.css`, `components.css`)
-- **Typography:** Google Fonts (`Syne`, `Work Sans`, `JetBrains Mono`)
-- **Linting:** ESLint 10 + `typescript-eslint`
+## Designed for
 
----
+- Software engineers
+- Product managers
+- Technical writers
 
-## Functionality Overview
-- **Matte Dark-Mode Hero:** Value proposition, platform availability (`macOS 14+ & Windows 11`), keyboard capture hint, and live preview anchor.
-- **Interactive Product Demo:** Switch between **Standup Update**, **Bug Report**, and **Architecture Decision** presets to inspect simulated voice transcripts and formatted Markdown output, with a working **Copy Markdown** button (`Copied!` confirmation).
-- **3-Step Workflow:** `Capture` → `Structure` → `Sync to Git / Obsidian`.
-- **Developer Capabilities:** Local-first positioning, plain `.md` output, schema-driven templates, keyboard-first UX, and Obsidian routing overview.
-- **2-Tier Pricing:** `Indie Free` (`$0`) vs. `Pro` (`$12/month`).
-- **Recent Changelog:** Versioned release notes (`v2.4.1`, `v2.4.0`, `v2.3.2`).
-- **Responsive Navigation:** Sticky header with mobile navigation drawer.
+## Project overview
 
----
+PulseNote presents the concept of capturing technical thoughts naturally and turning them into Markdown-ready documentation. The current deliverable includes a landing page and a simulated product demo: users can switch among **Standup Update**, **Bug Report**, and **Architecture Decision**, inspect a sample transcript and generated Markdown, and copy the Markdown to the clipboard.
 
-## Project Structure
+The desktop application features described by the concept, including live recording and transcription, are planned upcoming functionality rather than capabilities of this repository.
+
+## Current website features
+
+- Editorial dark-mode hero with a README-style product preview
+- Interactive preset demo for standup updates, bug reports, and architecture decisions
+- Keyboard-accessible preset tabs and clipboard copy feedback
+- Three-step Capture → Structure → Sync workflow
+- Indie Free and Pro pricing presentation
+- Illustrative changelog content
+- Desktop and mobile navigation, scroll spying, and back-to-top behavior
+
+## Technology stack
+
+- React 19
+- TypeScript 6 in strict mode
+- Vite 8
+- Custom CSS design system
+- Lucide React
+- ESLint and `typescript-eslint`
+- Google Fonts: Syne, Work Sans, and JetBrains Mono
+
+## Project structure
+
 ```text
 pulsenote/
 ├── context/            # PROJECT_CONTEXT.md, TECHNICAL_CONTEXT.md
 ├── specs/              # PRODUCT_SPEC.md, DESIGN_SYSTEM.md, IMPLEMENTATION_PLAN.md
 ├── src/
-│   ├── components/     # Navbar, Hero, ProductDemo, Workflow, Features, Pricing, Changelog, Footer
-│   ├── data/           # demoPresets.ts (Standup, Bug Report, ADR)
-│   ├── hooks/          # useClipboard.ts
+│   ├── components/     # Landing page and demo sections
+│   ├── data/           # Standup, Bug Report, and ADR preset data
+│   ├── hooks/          # Clipboard utility
 │   ├── styles/         # tokens.css, global.css, components.css
 │   ├── App.tsx
 │   └── main.tsx
@@ -44,33 +60,31 @@ pulsenote/
 └── README.md
 ```
 
----
+## Getting started
 
-## Local Development
+Requirements: Node.js 20 or newer and npm.
 
-### Prerequisites
-- Node.js 20+ and npm
-
-### Installation & Commands
 ```bash
 npm install
 npm run dev      # Start Vite development server
-npm run build    # Type-check (tsc -b) and build production bundle to dist/
+npm run build    # Type-check and build production bundle to dist/
 npm run lint     # Run ESLint across the repository
 npm run preview  # Preview production build locally
 ```
 
----
 
-## Deployment
-Run `npm run build` to generate the static `dist/` bundle, then deploy `dist/` to **Vercel**, **Netlify**, or **GitHub Pages** (no backend or environment variables required).
+## AI-assisted development
 
----
+- **AI tool:** Google Antigravity, GitHub Copilot via Copilot SDK in VS Cod
+- **Manual refinement:**  Shaping the overall layout and design of the website.
+- **Manual refinement:** Refined markdown object idea in hero section.
+- **Manual refinement:** Reviewed documentation accuracy and redundant UI removal and fixes.
 
-## AI-Assisted Development Disclosure
-*(To be finalized prior to submission with verified tool names and manual refinements)*
-- **AI Tools Used:** `[TBD — e.g., Antigravity / Cursor / Claude / etc.]`
-- **Manual Refinements & Debugging:**
-  - `[TBD — e.g., Refined responsive breakpoints at 375px, 768px, and 1440px]`
-  - `[TBD — e.g., Audited strict color tokens and removed off-palette hover values]`
-  - `[TBD — e.g., Added clipboard error handling and keyboard tablist navigation]`
+## Design philosophy
+
+- Matte dark surfaces
+- Restrained amber accents
+- Syne headings, Work Sans interface text, and JetBrains Mono technical content
+- Distinct editorial layouts rather than repetitive SaaS cards
+- Accessible focus states and responsive behavior
+- Zero unnecessary cloud or proprietary dependencies in the current website implementation

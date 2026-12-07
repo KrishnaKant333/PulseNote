@@ -50,7 +50,7 @@ All tokens are defined in `src/styles/tokens.css` and loaded via `index.html`. D
 - `--color-accent-border`: `rgba(245, 158, 11, 0.42)`
 - `--color-accent-ink`: `#0D0E12`
 
-> **Known Technical Debt:** `src/styles/components.css` currently uses `#d97706` for `.btn-primary:hover`. Replace with a strict `#F59E0B` derivative in Phase 6.
+> **Phase 6 Follow-up:** Browser verification will confirm that visible UI states remain within the strict token palette. The implementation plan records the off-palette hover value and responsive verification as pending cleanup/confirmation items.
 
 ### 2. Typography
 | Role | Google Font | Weights | Token | Usage |
