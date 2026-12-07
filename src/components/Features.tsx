@@ -29,8 +29,7 @@ export function Features() {
           {/* Row 1: Copy Left, Spec Table Right */}
           <article className="features-row">
             <div className="features-copy">
-              <span className="features-index">01 · Local-First</span>
-              <h3 className="features-title">Local-first privacy</h3>
+              <h3 className="features-title">01 · Local-first privacy</h3>
               <p className="features-body">
                 Keep voice processing on your machine, without mandatory cloud
                 accounts.
@@ -53,8 +52,7 @@ export function Features() {
           {/* Row 2: Markdown Excerpt Left, Copy Right */}
           <article className="features-row features-row--reversed">
             <div className="features-copy">
-              <span className="features-index">02 · Plain CommonMark</span>
-              <h3 className="features-title">Markdown you control</h3>
+              <h3 className="features-title">02 · Markdown you control</h3>
               <p className="features-body">
                 Get clean, readable Markdown files with structured formatting.
               </p>
@@ -72,8 +70,7 @@ export function Features() {
           {/* Row 3: Copy Left, Capability List Right */}
           <article className="features-row">
             <div className="features-copy">
-              <span className="features-index">03 · Engineering Templates</span>
-              <h3 className="features-title">Templates for engineers</h3>
+              <h3 className="features-title">03 · Templates for engineers</h3>
               <p className="features-body">
                 Organize standups, bug reports and architecture decisions.
               </p>
@@ -105,8 +102,7 @@ export function Features() {
           {/* Row 4: Directory Tree Left, Copy Right */}
           <article className="features-row features-row--reversed">
             <div className="features-copy">
-              <span className="features-index">04 · Git &amp; Obsidian</span>
-              <h3 className="features-title">Fits your workflow</h3>
+              <h3 className="features-title">04 · Fits your workflow</h3>
               <p className="features-body">
                 Keep notes compatible with Git repositories and Obsidian.
               </p>
